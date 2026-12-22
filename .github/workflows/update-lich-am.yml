@@ -6,7 +6,7 @@ on:
     - cron: '5 0 1 1 *'
   push:
     paths:
-      - 'lich_am_vn_pro_v3.py'
+      - 'lich_am_vn_pro_v4.py'
       - '.github/workflows/update-lich-am.yml'
   workflow_dispatch:
 
@@ -21,14 +21,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Tu kiem va thu nghiem tu sua (Self-Test)
-        run: python lich_am_vn_pro_v3.py --rolling --selftest
-      - name: Xuat file LichAm_VN.ics va cap nhat bao cao README.md
-        run: python lich_am_vn_pro_v3.py --rolling --out LichAm_VN.ics --report-md README.md
+      - name: Tu kiem va thu nghiem tu sua (Self-Test v4)
+        run: python lich_am_vn_pro_v4.py --rolling --rolling-years 5 --mode full --selftest
+      - name: Xuat LichAm_VN.ics, index.html va cap nhat README.md
+        run: python lich_am_vn_pro_v4.py --rolling --rolling-years 5 --mode full --out LichAm_VN.ics --html index.html --report-md README.md
       - name: Luu cap nhat len repo
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add LichAm_VN.ics README.md
-          git diff --cached --quiet || git commit -m "Cap nhat Lich Am Van Nien Pro v3 tu dong"
+          git add LichAm_VN.ics index.html README.md
+          git diff --cached --quiet || git commit -m "Cap nhat Lich Van Nien Visual v4 tu dong"
           git push
