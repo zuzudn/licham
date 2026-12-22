@@ -1,0 +1,28 @@
+name: Tu dong cap nhat Lich Am ICS
+
+on:
+  schedule:
+    # Chay tu dong vao 00:05 UTC ngay 01/01 hang nam (07:05 sang gio VN)
+    - cron: '5 0 1 1 *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-ics:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Chay tao file .ics (10 nam truot tu dong)
+        run: python lich_am_vn_pro-v2.py --rolling --out LichAm_VN.ics
+      - name: Luu cap nhat len repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add LichAm_VN.ics
+          git diff --cached --quiet || git commit -m "Cap nhat Lich Am VN tu dong"
+          git push
